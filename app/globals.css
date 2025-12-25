@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局样式 */
+body {
+  @apply bg-gradient-to-br from-purple-900 via-pink-950 to-purple-900 text-gray-100;
+  min-height: 100vh;
+}
+
+/* 容器样式 */
+.container-custom {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* 文字渐变样式 */
+.text-gradient-primary {
+  @apply bg-gradient-to-r from-blue-500 via-purple-400 to-primary-500 bg-clip-text text-transparent;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  @apply inline-block px-6 py-3 bg-gradient-to-r from-purple-800 to-purple-900 text-white font-semibold rounded-lg hover:shadow-xl hover:shadow-purple-600/30 transition-all transform hover:scale-105;
+}
+
+.btn-secondary {
+  @apply inline-block px-6 py-3 border-2 rounded-lg font-semibold transition-all transform hover:scale-105;
+}
+
+/* 旋转光圈动效 */
+@keyframes rotate-ring {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rotating-ring {
+  position: relative;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rotating-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 250deg,
+    #a78bfa 300deg,
+    #a78bfa 330deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: rotate-ring 3s linear infinite;
+}
+
